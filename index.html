@@ -99,6 +99,7 @@ section .wrap { padding-block: clamp(40px, 6vw, 72px); display: flex; flex-direc
 .mstats .n { font-family: var(--f-pix); font-size: clamp(28px, 4vw, 40px); font-weight: 700; color: var(--amber); line-height: 1; }
 .mstats span + span { font-size: 15px; color: var(--dim); }
 .music .head.sub { margin: 38px 0 14px; } .music .h3big { margin: 0; font-size: clamp(20px, 2.6vw, 26px); letter-spacing: 0.06em; color: var(--ink); text-transform: uppercase; }
+.shot.lowlead { margin-bottom: 30px; }
 .music .facts { margin-bottom: 8px; } .music .shot.wide { margin-bottom: 30px; }
 .mnote { margin: 28px 0 0; color: var(--dim); font-size: 16px; max-width: 72ch; }
 .music { border-top: 1px solid var(--line); background: radial-gradient(60% 50% at 85% 0%, rgba(255,176,58,.07), transparent 70%); }
@@ -144,8 +145,6 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
   .signup button { font-size: 16px; padding: 17px 30px; }
   .signup small { font-size: 17px; }
   .signup .msg { font-size: 18px; }
-  .lead { margin-top: -190px; position: relative; }
-  .lead .wrap { padding-top: 0; }
   .device { padding: 16px; background: #04050a; border-radius: 52px; box-shadow: 0 0 0 2px var(--line2), 0 0 0 10px rgba(14,17,33,.9), 0 50px 140px rgba(106,226,255,.10), 0 40px 90px rgba(0,0,0,.7); }
   .device img { border-radius: 36px; clip-path: none; box-shadow: none; }
   .shot figcaption { font-size: 19px; }
@@ -182,14 +181,6 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
   </div>
 </header>
 
-<section class="lead">
-  <div class="wrap">
-    <figure class="shot">
-      <div class="device"><img src="img/fight.jpg" alt="Wave 49: a Black Hole has landed beside a build of 17 towers at 17 of 24 power. Its Mass meter reads 24 of 36 with 39 seconds left, and a tower near it is slipping toward the center." width="1864" height="860"></div>
-      <figcaption><b>Wave 49.</b> A Black Hole has landed on my biggest build and is pulling towers in. Feed it the swarm in 45 seconds and it bursts into a White Hole. Starve it and it keeps the towers it ate for a few waves.</figcaption>
-    </figure>
-  </div>
-</section>
 
 <section class="brief">
   <div class="wrap">
@@ -217,6 +208,10 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
 
 <section>
   <div class="wrap">
+    <figure class="shot wide lowlead">
+      <div class="device"><img src="img/fight.jpg" alt="Wave 49: a Black Hole has landed beside a build of 17 towers at 17 of 24 power. Its Mass meter reads 24 of 36 with 39 seconds left, and a tower near it is slipping toward the center." width="1864" height="860" loading="lazy"></div>
+      <figcaption><b>Wave 49.</b> A Black Hole has landed on my biggest build and is pulling towers in. Feed it the swarm in 45 seconds and it bursts into a White Hole. Starve it and it keeps the towers it ate for a few waves.</figcaption>
+    </figure>
     <div class="pair">
       <figure class="shot">
         <img src="img/leia.jpg" alt="Leia, a giant grey and white cat boss, walks the road through a field of towers at Wave 32." width="1864" height="860" loading="lazy">
