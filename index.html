@@ -94,6 +94,13 @@ section .wrap { padding-block: clamp(40px, 6vw, 72px); display: flex; flex-direc
 .callout p { margin: 0; }
 .status .links { display: inline-flex; gap: 18px; } .status .links a { color: var(--cryo); text-underline-offset: 4px; }
 .letter a, .warn a, aside a { color: var(--cryo); }
+.mstats { list-style: none; margin: 0 0 30px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.mstats li { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 16px 0; min-width: 0; }
+.mstats .n { font-family: var(--f-pix); font-size: clamp(28px, 4vw, 40px); font-weight: 700; color: var(--amber); line-height: 1; }
+.mstats span + span { font-size: 15px; color: var(--dim); }
+.music .head.sub { margin: 38px 0 14px; } .music .h3big { margin: 0; font-size: clamp(20px, 2.6vw, 26px); letter-spacing: 0.06em; color: var(--ink); text-transform: uppercase; }
+.music .facts { margin-bottom: 8px; } .music .shot.wide { margin-bottom: 30px; }
+.mnote { margin: 28px 0 0; color: var(--dim); font-size: 16px; max-width: 72ch; }
 .music { border-top: 1px solid var(--line); background: radial-gradient(60% 50% at 85% 0%, rgba(255,176,58,.07), transparent 70%); }
 .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 26px; }
 
@@ -187,23 +194,23 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
 <section class="brief">
   <div class="wrap">
     <div class="head"><span class="lbl">The game</span><h2>What You Are Getting Into</h2>
-      <p class="intro">Every run starts simple: build towers, hold the core. Then the systems stack up. Towers, talents, Fusions, strains and bosses all feed into each other, and that is where the skill cap lives.</p></div>
+      <p class="intro">Every run starts simple: build towers, hold the core. Then the systems stack up. Towers, talents, Fusions, strains and bosses all feed into each other, and that is where the skill cap lives. In the box: <span class="n">20</span> towers, <span class="n">7</span> Talent trees, <span class="n">21</span> Fusions, <span class="n">13</span> bosses, and music the game writes while you play.</p></div>
     <ul class="facts">
       <li style="--c: var(--core)"><h3>Your Base Can Fly</h3><p>Your core is not bolted down. Tap Lift Off, pick a landing spot, and the swarm reroutes to follow you. Land on a tower and the core takes its gun: <span class="n">×2</span> damage and +1 range, while its own gun keeps firing.</p></li>
-      <li style="--c: var(--amber)"><h3>Builds That Play Differently</h3><p><span class="n">19</span> towers, each with upgrades, specs and affixes. <span class="n">7</span> Talent trees, each with a Capstone that changes how you play. Put 8 points into two trees to open their Fusion. There are <span class="n">21</span>, like Hot Rounds: Kinetic hits set enemies on fire.</p></li>
+      <li style="--c: var(--amber)"><h3>Builds That Play Differently</h3><p><span class="n">20</span> towers, each with upgrades, specs and affixes. <span class="n">7</span> Talent trees, each with a Capstone that changes how you play. Put 8 points into two trees to open their Fusion. There are <span class="n">21</span>, like Hot Rounds: Kinetic hits set enemies on fire.</p></li>
       <li style="--c: var(--cryo)"><h3>Towers That Grow</h3><p>Towers earn Veteran ranks as they fight. Past Level <span class="n">5</span> a tower Ascends: <span class="n">×1.15</span> damage and a pick of three perks, like a forking beam or ricochets. Techniques give a tower a second fire mode, and every tower type has Mastery ranks you earn across runs.</p></li>
       <li style="--c: var(--bad)"><h3>A Swarm That Adapts</h3><p>Every few waves the swarm reads your defense and sends a strain built to beat it. You get one wave of warning, and selling is free until it lands. Whatever ends your run comes back next time as your Nemesis.</p></li>
       <li style="--c: var(--void)"><h3>Two Enemy Families</h3><p>The hive wants the core's energy to feed on: Gnawers, Clutches that burst into Swarmers, Nurses that heal the pack, Matrons that drop broods. From Wave <span class="n">8</span> the Remnant join them, the war machines of every pilot before you, still running. Elites come Overgrown, covered in glowing spines.</p></li>
-      <li style="--c: var(--amber)"><h3>Thirteen Bosses</h3><p>A boss arrives every <span class="n">10</span> waves, with phases, powers and its own theme. Five are hive monsters, like the Titan, whose shell breaks off as you hit it. The other eight are stranger, like the Quacken, the Immortal Snail, The Auditor and Leia, my cat.</p></li>
+      <li style="--c: var(--amber)"><h3>Thirteen Bosses</h3><p>A boss arrives every <span class="n">10</span> waves, with phases, powers and its own theme. Five are hive monsters, like the Titan, whose shell breaks off as you hit it. The other eight are stranger, like the Quacken, the Immortal Snail, The Auditor and Leia, my cat. They wait until Wave 40, so the deeper you go, the weirder the run gets.</p></li>
       <li style="--c: var(--core)"><h3>Five Abilities and a Nuke</h3><p>Orbital Strike hits wherever you tap. Stasis Field freezes every enemy for <span class="n">4</span> seconds. Frenzy doubles attack speed. Entropy Nova takes <span class="n">35%</span> of the health off every enemy. Sensor Sweep finds what is cloaked and marks it. The Nuke is for when everything goes wrong.</p></li>
       <li style="--c: var(--cryo)"><h3>Send the Probe</h3><p>Your probe is a small ship of your own. Send it to wreckage, gas clouds and asteroids, and it brings the salvage home by itself. Fly it into a storm to harvest an ability charge: an Ion Storm gives you a Strike, a Cryo Front a Stasis.</p></li>
       <li style="--c: var(--solar)"><h3>The Map Fights Back</h3><p>Storms drift across the map. Each one boosts an element and hits the enemies under it: Ion Storms throw lightning, Solar Flares set them burning. A Black Hole eats your towers. Feed it the swarm and it bursts into a White Hole that leaves a Newborn Star.</p></li>
       <li style="--c: var(--amber)"><h3>Pirates, Bounties and a Black Market</h3><p>Pirate captains like Calico Jett and Dread Pixel Pete fly over the map dropping crates, some full of gold and some cursed. Every run names one boss Most Wanted, with a mutation and a bounty: the Phase Wraith is wanted for trespassing (repeatedly). Spend spare credits at the Black Market, where even the Auditor takes bribes.</p></li>
       <li style="--c: var(--void)"><h3>Endless Waves</h3><p>A run lasts until your core falls. Wormholes open new roads, and the wave before one lands is a checkpoint: <span class="n">90</span> seconds to move towers, rebuild and respec for free. <span class="n">21</span> Anomalies trade power for risk, like Glass Sky: +35% damage, but no core shield.</p></li>
-      <li style="--c: var(--core)"><h3>Daily Hunt</h3><p>One map a day. Every pilot gets the same talent build and the same big dice rolls, so the best play wins. Your first run counts. Every bounty you claim is a choice: Extract and end the run as a win, or push on for <span class="n">×1.25</span> score. It opens at Level <span class="n">20</span>.</p></li>
+      <li style="--c: var(--core)"><h3>Daily Hunt</h3><p>One map a day. Every pilot gets the same talent build and the same big dice rolls, so the best play wins. Your first run counts. Every bounty you claim is a choice: Extract and end the run as a win, or push on for <span class="n">×1.25</span> score. It opens when you reach Wave <span class="n">40</span>.</p></li>
       <li style="--c: var(--void)"><h3>Ranks That Take Time</h3><p>Every run feeds your career rank, from Recruit to Fleet Admiral and then up through the star classes to Keeper of the Gradient. The high ranks also need days served, so nobody rushes to the top. Supernova resets your talents for a permanent bonus, a new emblem and a wider core light.</p></li>
-      <li style="--c: var(--ink)"><h3>Music That Writes Itself</h3><p>The soundtrack is composed live while you play, so it is never the same twice. Each of the <span class="n">13</span> bosses has its own theme. Open the Music Studio to change the genre, mix the parts or write your own tracks. <a href="#music">See the Studio</a>.</p></li>
-      <li style="--c: var(--amber)"><h3>Training Shows You How</h3><p>Basic Training is one guided run. It teaches the core, the probe, Lift Off and your first boss as each one comes up. Advanced Training covers the deeper systems, and the Field Manual explains everything else when you want the detail.</p></li>
+      <li style="--c: var(--ink)"><h3>Music That Writes Itself</h3><p>The game has no music files. It writes every song live from <span class="n">10</span> genres and <span class="n">40</span> styles, and the music follows the fight. Each of the <span class="n">13</span> bosses has its own theme. Open the Music Studio to pick the genres, mix the parts, set the EQ or write your own tracks. <a href="#music">See the Studio</a>.</p></li>
+      <li style="--c: var(--amber)"><h3>Training Shows You How</h3><p>Basic Training is one guided run. It teaches the core, the probe, Lift Off and your first boss as each one comes up. The Field Manual teaches the deeper systems in three tracks, Basics, Advanced and Endgame, one lesson per topic. Pass a lesson's checks to earn your Pilot Certification.</p></li>
     </ul>
   </div>
 </section>
@@ -234,33 +241,54 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
 <section class="music" id="music">
   <div class="wrap">
     <div class="head"><span class="lbl">The music</span><h2>The Music Studio</h2>
-      <p class="intro">There is no playlist. The game composes its music live from <span class="n">10</span> genres and <span class="n">40</span> styles, and every song gets its own name. It follows the fight: when the swarm gets heavy, the music builds with it. Keep the songs you like, shape the sound, write your own, and share them with friends.</p></div>
+      <p class="intro">Last Gradient has no playlist and no music files. The game writes every song while you play, on your own device, and gives each one a name. The music follows the fight: when the swarm gets heavy, the song builds with it. Keep the songs you like, shape the sound, write your own, and share them with friends.</p></div>
+    <ul class="mstats">
+      <li><span class="n">0</span><span>music files in the game</span></li>
+      <li><span class="n">10</span><span>genres, from Ambient to Drum &amp; Bass</span></li>
+      <li><span class="n">40</span><span>styles, four in every genre</span></li>
+      <li><span class="n">60&ndash;180</span><span>beats per minute</span></li>
+      <li><span class="n">13</span><span>boss themes to unlock</span></li>
+    </ul>
     <figure class="shot wide">
-      <img src="img/music-listen.jpg" alt="The Music Studio on the Listen tab: the song playing at the top with back, pause, skip, repeat, keep and share buttons; vibe and genre buttons on the left; three kept songs under My Tracks on the right." width="1864" height="860" loading="lazy">
-      <figcaption><b>Listen.</b> Pick a vibe (Calm, Club, Retro or Everything) or choose the genres yourself, from Ambient and Lo-fi to Techno and Drum &amp; Bass. Tap the heart to keep a song you like. Kept songs go to My Tracks, where you can rename them.</figcaption>
+      <img src="img/music-listen.jpg" alt="The Music Studio on the Listen tab: the song Hidden Sunday playing at the top with back, pause, skip, repeat, keep and share buttons; the Journey button and ten genre buttons on the left; three kept songs under My Tracks on the right." width="1864" height="860" loading="lazy">
+      <figcaption><b>Listen.</b> Journey is the default mix. It plays all ten genres and picks one to fit the battle each time a song starts. Or choose the genres yourself: Ambient, Lo-fi, Trip Hop, Synthwave, House, Techno, Trance, Drum &amp; Bass, Chiptune and Dub. Tap the heart to keep a song. Kept songs go to My Tracks, where you can rename them.</figcaption>
     </figure>
+    <div class="head sub"><span class="lbl">Under the hood</span><h3 class="h3big">How the Game Writes a Song</h3></div>
+    <ul class="facts">
+      <li style="--c: var(--amber)"><h3>Made Live, Not Recorded</h3><p>Every note comes from a synthesizer inside the game. There is no recording to loop and nothing to download, so the music plays offline.</p></li>
+      <li style="--c: var(--cryo)"><h3>Every Song Is Its Own</h3><p>A new song picks a key and a scale, a melody instrument, a pace and a shape for the tune: an arch, a climb, a fall or a pendulum. Then it writes a <span class="n">4</span>-bar theme, a second set of chords for the middle, and its own bass and drums.</p></li>
+      <li style="--c: var(--core)"><h3>Six Sound Characters</h3><p>The same style can sound Velvet, Crisp, Wide, Close or Tape, or keep its own sound. Two songs in one style do not share a tone.</p></li>
+      <li style="--c: #c79bff"><h3>A Radio That Avoids Repeats</h3><p>For each new song the game drafts <span class="n">5</span> and plays the one least like the last <span class="n">3</span>. On Journey, no genre returns until three others have played.</p></li>
+      <li style="--c: #ff7a6a"><h3>The Battle Picks the Genre</h3><p>A quiet field gets Ambient, Lo-fi, Dub and Trip Hop. Later waves bring Synthwave, Chiptune and House. Hard fights reach Trance and Techno, and a boss brings its own theme.</p></li>
+      <li style="--c: var(--amber)"><h3>Full Songs</h3><p>A standard song runs about <span class="n">3</span> minutes with an intro, a build, a drop and an outro. Pick Short to change songs more often, or Long for an extended mix.</p></li>
+    </ul>
     <div class="callout">
       <h3>Share Songs With Friends</h3>
       <p>Every song has a share button. Tap it and the game copies a short code. Send that code to a friend in any message. They tap Paste a code in My Tracks, and the same song is in their game. It works for the songs you write in Compose too, so you can trade tracks back and forth. No account and no sign-in.</p>
     </div>
+    <figure class="shot wide">
+      <img src="img/music-compose.jpg" alt="The Compose tab: style, mood, key, tempo and chord pickers on the left, and a 16-step drum grid with kick, snare, clap and hat rows on the right." width="1864" height="860" loading="lazy">
+      <figcaption><b>Compose.</b> Write your own track. Pick a style, a mood, a key, the chords, a bass line and one of <span class="n">12</span> melody instruments, from Piano and Flute to Theremin and Supersaw. Then draw the beat on a 16-step grid with <span class="n">8</span> drum rows, and the melody on its own grid, locked to the scale so no note sounds wrong. The song plays while you edit, and Save puts it in My Tracks.</figcaption>
+    </figure>
     <div class="pair">
       <figure class="shot">
-        <img src="img/music-shape.jpg" alt="The Shape tab: sliders for Energy, Follow battle and Tempo, song length buttons, a six-channel mixer, and effect sliders." width="1864" height="860" loading="lazy">
-        <figcaption><b>Shape.</b> Set the energy, how hard the music follows the battle, the tempo and the song length. Six mixer channels, from pads to lead: tap one to mute it. Then add reverb, echo, tape and vinyl.</figcaption>
+        <img src="img/music-shape.jpg" alt="The Shape tab: sliders for Energy, Follow battle and Tempo, song length buttons, a six-channel mixer, and sliders for Reverb, Echo, Tape and Vinyl, and Pump." width="1864" height="860" loading="lazy">
+        <figcaption><b>Shape.</b> Set the energy, how hard the music follows the battle, the tempo and the song length. The mixer has six channels: pads, keys, arps, bass, drums and lead. Tap a name to mute that part. Then set the reverb, the echo, tape and vinyl, and the pump.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/music-compose.jpg" alt="The Compose tab: style, mood, key, tempo and chord pickers on the left, and a 16-step drum grid with kick, snare, clap and hat rows on the right." width="1864" height="860" loading="lazy">
-        <figcaption><b>Compose.</b> Pick a style, a mood, a key and the chords. Then draw the beat on a 16-step grid and the melody on its own grid. It plays while you edit, and Save puts it in My Tracks.</figcaption>
+        <img src="img/music-eq.jpg" alt="The EQ tab: preset buttons for Flat, Phone speaker, Headphones, Bass boost, Warm and Bright on the left, and band sliders for Bass, Low mids, Mids and Presence on the right." width="1864" height="860" loading="lazy">
+        <figcaption><b>EQ.</b> A <span class="n">5</span>-band equalizer with <span class="n">6</span> presets, with one made for the phone speaker and one for headphones. Your setting applies to every song.</figcaption>
       </figure>
       <figure class="shot">
-        <img src="img/music-bosses.jpg" alt="The boss themes list: Behemoth, Hive Queen, Phase Wraith, Leia and other bosses, each with its theme name, and some still locked." width="1864" height="860" loading="lazy">
-        <figcaption><b>Boss themes.</b> Each of the <span class="n">13</span> bosses has its own theme, like Leia's Couch Shredder. Beat a boss to unlock its theme in the Studio.</figcaption>
+        <img src="img/music-bosses.jpg" alt="The boss themes list, 9 of 13 unlocked: Behemoth, Hive Queen, Phase Wraith, Overmind, Titan, Leia, Gloop, Space Whale and The Quacken, each with its theme name, and locked themes below." width="1864" height="860" loading="lazy">
+        <figcaption><b>Boss themes.</b> Each of the <span class="n">13</span> bosses has its own theme, like Leia's Couch Shredder and the Titan's Shellbreak. Beat a boss to unlock its theme in the Studio.</figcaption>
       </figure>
       <figure class="shot">
         <img src="img/music-deck.jpg" alt="A fight at Wave 24 with the small music deck open at the top left: back, song name, keep and skip." width="1864" height="860" loading="lazy">
         <figcaption><b>In a fight.</b> Tap Music for a small deck over the field. Go back, skip, or tap the heart to like a song and keep it in My Tracks, all without leaving the run.</figcaption>
       </figure>
     </div>
+    <p class="mnote">Made for real listening: Mono audio for one earbud, and the sound recovers by itself after a phone call or when your earbuds switch devices.</p>
   </div>
 </section>
 
@@ -281,7 +309,7 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
     <div class="head"><span class="lbl">Fair warning</span><h2>Hard by Design</h2>
       <p>Last Gradient is a hard game, and that is on purpose. There are a lot of systems, and nobody learns them all in one run. Training gets you started, the <a href="wiki.html">Wiki</a> explains every system, and every run teaches you something new. The goal is replayability and fun. Stick with it.</p></div>
     <ul class="deal">
-      <li>No ads</li><li>No microtransactions</li><li>Pay once, own it all</li><li>Plays offline</li><li>Runs save when you close the game</li>
+      <li>No ads</li><li>No microtransactions</li><li>Pay once, own it all</li><li>Plays offline</li><li>No account, no tracking</li><li>Runs save when you close the game</li>
     </ul>
     <form class="signup" id="signupEnd" novalidate>
       <label class="lbl" for="emailEnd">Get the launch email</label>
