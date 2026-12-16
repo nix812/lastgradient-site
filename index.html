@@ -60,16 +60,6 @@ h1 .grad { display: block; font-weight: 700; font-size: clamp(38px, 10.5vw, 118p
 .lore { color: var(--dim); max-width: 44ch; padding-left: 14px; box-shadow: inset 2px 0 0 var(--cryo); }
 
 /* ---- sign-up ---- */
-.signup { display: flex; flex-direction: column; gap: 10px; max-width: 520px; }
-.signup .row { display: flex; flex-wrap: wrap; gap: 10px; }
-.signup input { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 18px; color: var(--ink); background: rgba(14, 17, 33, 0.88); border: 0; box-shadow: inset 0 0 0 2px var(--line2); padding: 12px 14px; clip-path: var(--cut); }
-.signup input::placeholder { color: var(--dim); }
-.signup input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--amber); }
-.signup button { flex: 0 0 auto; font-size: 14px; letter-spacing: 0.18em; color: #0b0b12; background: var(--amber); border: 0; padding: 14px 22px; cursor: pointer; clip-path: var(--cut); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22); }
-.signup button:hover { background: #ffc264; }
-.signup small { font-size: 15px; color: var(--dim); }
-.signup .msg { font-size: 16px; color: var(--core); min-height: 1.25em; }
-.signup .msg.err { color: var(--bad); }
 /* Launch day (Nov 25 2026): two buttons take the place of the sign-up. Hidden until the page is built with LG_LAUNCH=1 (tools/site_build.py)
    or opened with ?launch=1 (a preview). The script at the end of the page switches them on. */
 .launch { max-width: 620px; }
@@ -143,11 +133,6 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
   h1 .grad { font-size: clamp(118px, 9vw, 168px); }
   .pitch { font-size: 33px; max-width: 30ch; }
   .lore { font-size: 23px; }
-  .signup { max-width: 620px; }
-  .signup input { font-size: 21px; padding: 15px 18px; }
-  .signup button { font-size: 16px; padding: 17px 30px; }
-  .signup small { font-size: 17px; }
-  .signup .msg { font-size: 18px; }
   .device { padding: 16px; background: #04050a; border-radius: 52px; box-shadow: 0 0 0 2px var(--line2), 0 0 0 10px rgba(14,17,33,.9), 0 50px 140px rgba(106,226,255,.10), 0 40px 90px rgba(0,0,0,.7); }
   .device img { border-radius: 36px; clip-path: none; box-shadow: none; }
   .shot figcaption { font-size: 19px; }
@@ -172,12 +157,6 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
     <h1 aria-label="Last Gradient"><span class="last">LAST</span><span class="grad">GRADIENT</span><canvas id="shards" aria-hidden="true"></canvas></h1>
     <p class="pitch">A deep, retro space tower defense. <b>Easy to pick up, hard to master.</b> Endless runs. No ads.</p>
     <p class="lore">The Last Gradient is the last fire in a dead universe. Everything that survived the dark wants it. You hold it.</p>
-    <form class="signup" id="signupTop" novalidate>
-      <label class="lbl" for="emailTop">Launch news</label>
-      <div class="row"><input id="emailTop" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit">NOTIFY ME</button></div>
-      <div class="msg" role="status" aria-live="polite"></div>
-      <small>One email when the game launches. Nothing else.</small>
-    </form>
     <div class="launch" hidden>
       <div class="row"><a class="lbtn primary" data-store href="#">GET IT ON THE APP STORE<small>iPhone and iPad · One price, no ads</small></a><a class="lbtn" data-demo href="https://play.lastgradient.com/">TRY THE FREE TRAINING<small>Plays in your browser</small></a></div>
     </div>
@@ -323,11 +302,6 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
     <ul class="deal">
       <li>No ads</li><li>No microtransactions</li><li>Pay once, own it all</li><li>Plays offline</li><li>No account, no tracking</li><li>Runs save when you close the game</li>
     </ul>
-    <form class="signup" id="signupEnd" novalidate>
-      <label class="lbl" for="emailEnd">Get the launch email</label>
-      <div class="row"><input id="emailEnd" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required><button type="submit">NOTIFY ME</button></div>
-      <div class="msg" role="status" aria-live="polite"></div>
-    </form>
     <div class="launch" hidden>
       <div class="row"><a class="lbtn primary" data-store href="#">GET IT ON THE APP STORE<small>iPhone and iPad · One price, no ads</small></a><a class="lbtn" data-demo href="https://play.lastgradient.com/">TRY THE FREE TRAINING<small>Plays in your browser</small></a></div>
     </div>
@@ -348,28 +322,14 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
 </footer>
 
 <script>
-// Sign-up: posts the address to a sheet in the lastgradient.com Workspace. Empty URL = not connected yet (this draft).
-const SIGNUP_URL = 'https://script.google.com/macros/s/AKfycbwNlJecVWp_kXPwt0Cqr55d0QYB3V8hN0oqLAd3k1OwS8s44cGdbV8RQvrDsRsDWLXeYg/exec';
-// Launch day: show the two buttons, hide the sign-up, change the tag. window.LG_LAUNCH and window.LG_STORE come from tools/site_build.py.
+// Launch day: show the two buttons, change the tag. window.LG_LAUNCH and window.LG_STORE come from tools/site_build.py.
 (() => {
   const on = !!window.LG_LAUNCH || /[?&]launch=1\b/.test(location.search); if (!on) return;
   const store = window.LG_STORE || '';
-  for (const f of document.querySelectorAll('form.signup')) f.hidden = true;
   for (const d of document.querySelectorAll('.launch')) d.hidden = false;
   for (const a of document.querySelectorAll('a[data-store]')) { if (store) a.href = store; else { a.classList.add('off'); a.querySelector('small').textContent = 'The link is set on launch day'; } }
   const tag = document.querySelector('.status .tag'); if (tag) tag.textContent = 'OUT NOW';
 })();
-for (const f of document.querySelectorAll('form.signup')) {
-  f.addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const inp = f.querySelector('input'), msg = f.querySelector('.msg'), v = inp.value.trim();
-    const say = (t, bad) => { msg.textContent = t; msg.classList.toggle('err', !!bad); };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say('That does not look like an email address.', 1); inp.focus(); return; }
-    if (!SIGNUP_URL) { say('Draft page: sign-up is not connected yet.'); return; }
-    try { await fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ app: 'last-gradient-site', email: v }) }); inp.value = ''; say('You are on the list.'); }
-    catch (e) { say('That did not go through. Try again in a minute.', 1); }
-  });
-}
 // Title fracture: pixel shards drift off the end of GRADIENT (the game's hangar effect, simplified).
 (() => {
   const c = document.getElementById('shards'); if (!c || !c.getContext) return;
