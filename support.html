@@ -32,6 +32,8 @@ a { color: var(--cryo); }
 .ver { border: 1px solid var(--line); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; max-width: 62ch; }
 .ver b { color: var(--amber); }
 .ver .fine { font-size: 15px; color: var(--dim); }
+.next { display: flex; align-items: center; gap: 16px; max-width: 62ch; }
+.next b { font-family: var(--f-pix); font-size: 52px; line-height: 1; color: var(--amber); }
 @media (max-width: 640px) { body { font-size: 17px; } }
 </style>
 </head>
@@ -78,6 +80,10 @@ a { color: var(--cryo); }
   <div class="prob newly">
     <p>Nothing is waiting here right now.</p>
   </div>
+
+  <h2 id="whats-next">What's Next</h2>
+  <div class="next"><b id="idea-count">18</b><span>new features and ideas are on my list for the game.</span></div>
+  <p>I do not want to spoil them, so I only show the count. Fixes come first, and I work on these in between. An idea on the list is not a promise: some change, and some do not make it.</p>
 
   <h2>Refunds</h2>
   <p>Not happy with the game? Apple handles every refund for an App Store purchase. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Apple decides, so I cannot give a refund or block one. Please tell me what went wrong too, so I can fix it for the next player.</p>
