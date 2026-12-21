@@ -32,6 +32,11 @@ a { color: var(--cryo); }
 .ver { border: 1px solid var(--line); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; max-width: 62ch; }
 .ver b { color: var(--amber); }
 .ver .fine { font-size: 15px; color: var(--dim); }
+.pn { border-left: 2px solid var(--line); padding-left: 14px; max-width: 62ch; }
+.pn summary { cursor: pointer; }
+.pn summary b { color: var(--amber); }
+.pn summary span { color: var(--dim); }
+.pn ul { margin-top: 10px; }
 .next { display: flex; align-items: center; gap: 16px; max-width: 62ch; }
 .next b { font-family: var(--f-pix); font-size: 52px; line-height: 1; color: var(--amber); }
 @media (max-width: 640px) { body { font-size: 17px; } }
@@ -65,6 +70,41 @@ a { color: var(--cryo); }
   </div>
   <p>Do you see a problem that is not in this list? Please send it. A problem I do not know about is a problem I cannot fix.</p>
 
+  <h2 id="patch-notes">Patch Notes</h2>
+  <!-- Written by hand; the nightly sync (tools/support_sync.py) does not touch this part. A pull request that players can notice and that merges into the next
+       release branch gets a line here. On release day: change the state after each version, add the next version on top, drop the oldest (HANDOFF.md). -->
+  <p>What each update changes. I am still building 1.0.3, so its list can still change.</p>
+  <details class="pn" open><summary><b>1.0.3</b> <span>In the works. The list so far.</span></summary>
+    <ul>
+      <li>Fewer boss cards. The card that pauses the game at a boss now stops after you beat that boss once. A Most Wanted boss always gets its card.</li>
+      <li>No repeated messages. When the screen already shows the news, such as a new boss phase or a claimed bounty, the message goes only to the LOG list.</li>
+      <li>No cards during a checkpoint. They wait for the next wave, so you can move your towers.</li>
+      <li>Most Wanted is now a countdown chip, not a card at the start of a run. It pulses when the boss is 3 waves away or less. Tap it to see the card.</li>
+      <li>One name for one problem. POWER FULL replaces GRID FULL and NO POWER.</li>
+      <li>A better run log. The log that goes with your feedback report now shows the right name and time on every line, and it lists your affix rerolls. That helps me find problems faster.</li>
+    </ul>
+  </details>
+  <details class="pn" open><summary><b>1.0.2</b> <span>With Apple for review.</span></summary>
+    <ul>
+      <li>A double tap on the map no longer zooms the camera. It zoomed by accident when you tapped fast. Pinch to zoom.</li>
+      <li>The camera no longer jumps when a new wormhole opens. A zoomed or moved view now glides back over the bigger map, and the home view fits the core and every open wormhole. A new setting, Camera follows the map, keeps the camera still if you turn it off.</li>
+      <li>Some music tracks crackled on iPhone and iPad, for example Slow Satellite. The sound cut out for 12 ms many times a minute. They now play clean.</li>
+      <li>The Dub echo kept the level of the track before it, so it could be up to 5 dB louder. It now has the same level every time.</li>
+      <li>Skip on the intro no longer opens Settings. The tap went through to the gear under it.</li>
+      <li>A calmer start. In your first 3 runs, new enemy kinds come every 2 waves, and the game spaces its cards about 45 s apart.</li>
+      <li>The boon card after a boss waits 3 s, so you see the boss blow up first.</li>
+    </ul>
+  </details>
+  <details class="pn"><summary><b>1.0.1</b> <span>On the App Store since December 19, 2026.</span></summary>
+    <ul>
+      <li>Sound that stops comes back on its own. iOS can stop the game's sound when you switch apps or take a call. The game now checks the sound 0.4 s after you return. If it is still stuck, the game builds its sound engine new. Before, only an app restart helped.</li>
+      <li>A jump door no longer stutters. The first frame in a new zone took up to 0.14 s on an iPhone. The game now prepares the new zone's art while the door card is open.</li>
+      <li>The Bounty card waits for the boss's death animation. Before, it opened 0.2 s after the kill and covered it.</li>
+      <li>Two Training cards moved. On the iPad, the build card no longer covers the button you must tap. In the Warden lesson, the camera no longer slides the Warden under a card.</li>
+      <li>A jump door no longer locks a Training course. At the end of Advanced Threats, you could tap a door, and then the course never ended. In Training the doors are now off, and Extract ends the course.</li>
+    </ul>
+  </details>
+
   <h2 id="newly-reported">Newly Reported</h2>
   <p>What players sent me, and where each report stands. When I confirm a bug, it moves up to Known Problems. An idea in this list is not a promise.</p>
   <ul>
@@ -79,7 +119,7 @@ a { color: var(--cryo); }
   <h2 id="whats-next">What's Next</h2>
   <div class="next"><b id="idea-count">21</b><span>new features and ideas are on my list for the game.</span></div>
   <p>I do not want to spoil them, so I only show the count. Fixes come first, and I work on these in between. An idea on the list is not a promise: some change, and some do not make it.</p>
-  <p><b>Working on now: fewer pop-ups.</b> I know the game shows a lot of cards, banners and messages, and some say the same thing twice. I am working on it. Update 1.0.2 spreads out the new enemy cards in your first games, and the boon card after a boss kill waits until the boss blast ends. Update 1.0.3 then cuts the cards and banners that repeat.</p>
+  <p><b>Working on now: fewer pop-ups.</b> See 1.0.3 in the <a href="#patch-notes">Patch Notes</a>.</p>
 
   <h2>Refunds</h2>
   <p>Not happy with the game? Apple handles every refund for an App Store purchase. Ask at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. Apple decides, so I cannot give a refund or block one. Please tell me what went wrong too, so I can fix it for the next player.</p>
