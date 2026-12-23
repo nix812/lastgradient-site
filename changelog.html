@@ -19,7 +19,7 @@
 html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: 18px; }
 body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f); font-size: 17px; line-height: 1.5; }
 .wrap { max-width: 1240px; margin: 0 auto; padding-block: 28px 72px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3, .lbl, .nav a, summary { font-family: var(--f); font-weight: 700; text-transform: uppercase; margin: 0; }
+h1, h2, h3, .lbl, summary { font-family: var(--f); font-weight: 700; text-transform: uppercase; margin: 0; }
 h1 { font-size: clamp(30px, 6vw, 52px); letter-spacing: 0.05em; line-height: 1.05; text-wrap: balance; }
 h2 { font-size: clamp(21px, 3vw, 28px); letter-spacing: 0.06em; color: var(--amber); padding-top: 26px; border-top: 1px solid var(--line); text-wrap: balance; }
 h3 { font-size: 15px; letter-spacing: 0.12em; color: var(--core); margin-top: 26px; }
@@ -27,9 +27,15 @@ h3 { font-size: 15px; letter-spacing: 0.12em; color: var(--core); margin-top: 26
 a { color: var(--cryo); text-underline-offset: 3px; }
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
 p { margin: 0; max-width: 74ch; } em { color: var(--dim); font-style: normal; } .bad { color: #ff8a9c; }
-.nav { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; margin-bottom: 26px; }
-.nav a { font-size: 13px; letter-spacing: 0.16em; text-decoration: none; color: var(--dim); padding: 6px 0; }
-.nav a:hover, .nav a[aria-current] { color: var(--ink); } .nav a[aria-current] { box-shadow: inset 0 -2px 0 var(--amber); }
+/* Site header: the same block on every page. tools/site_build.py stops if one page differs. */
+.bar { border-bottom: 1px solid #2a2f52; background: #07080f; }
+.nav { max-width: 1320px; margin: 0 auto; padding-block: 6px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
+.nav a { font: 700 13px/20px 'Oxanium', 'Courier New', monospace; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: #9a99b8; padding: 10px 0; }
+.nav a:first-child { color: #ffb03a; margin-right: auto; }
+.nav a:hover, .nav a[aria-current] { color: #e9e4d4; } .nav a[aria-current] { box-shadow: inset 0 -2px 0 #ffb03a; }
+@media (max-width: 640px) { .nav { gap: 0 20px; } .nav a:first-child { flex: 0 0 100%; padding-bottom: 2px; } .nav a:first-child[aria-current] { box-shadow: none; } }
+@media (max-width: 380px) { .nav { gap: 0 14px; } .nav a { letter-spacing: 0.06em; } }
+/* end of site header */
 .head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px; }
 .head p { color: var(--dim); }
 .cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
@@ -64,8 +70,8 @@ footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
 </style>
 </head>
 <body>
+<div class="bar"><nav class="nav" aria-label="Site"><a href="./">Last Gradient</a><a href="wiki.html">Wiki</a><a href="changelog.html" aria-current="page">Changelog</a><a href="support.html#known-problems">Known Problems</a></nav></div>
 <div class="wrap">
-  <nav class="nav" aria-label="Site"><a href="./">← Last Gradient</a><a href="wiki.html">Wiki</a><a href="changelog.html" aria-current="page">Changelog</a></nav>
   <header class="head"><span class="lbl">What changed · game version 6.26.2 · updated December 23, 2026</span><h1>Changelog</h1>
     <p>Every change to the game, newest first, in plain words. I want you to be able to see what is being done to the game and why. The list goes back to the first builds in October 2026, when the game was called Entropy. Small fixes are grouped, and a few early versions are missing from my records. The game came out on the App Store on December 16, 2026. The versions before that day went to me and a few testers.</p></header>
   <div class="cols"><details class="toc" open><summary>Contents</summary><ol><li><a href="#field">The Living Field</a></li><li><a href="#space">Pirates and Space</a></li><li><a href="#checks">Final Checks</a></li><li><a href="#studio">Music Studio</a></li><li><a href="#training">Training</a></li><li><a href="#music">Music</a></li><li><a href="#training">Training</a></li><li><a href="#squall">Squall Array</a></li><li><a href="#ranks">Ranks, the Black Hole and the Hive</a></li><li><a href="#enemykit">Daily Dice, the New Font and the Keystone Core</a></li><li><a href="#fusion">Fusion, Afterglow and the Story</a></li><li><a href="#frontier">Lift Off: the Flying Core</a></li><li><a href="#bigone">The Big One and the New Name</a></li><li><a href="#cleansheet">Clean Sheet: Talents and Abilities</a></li><li><a href="#drift">High Definition and the Music Studio</a></li><li><a href="#early">The First Builds (as Entropy)</a></li><li><a href="#website">The Website</a></li></ol></details>
