@@ -46,7 +46,7 @@ a { color: var(--cryo); }
 <main>
   <a class="lbl" href="./">← Last Gradient</a>
   <h1>Support</h1>
-  <p class="lbl">Last updated December 21, 2026</p>
+  <p class="lbl">Last updated December 23, 2026</p>
   <p>Something wrong? Tell me. Use Send Feedback in the game, or write to <span class="sel">nic@lastgradient.com</span>. I am one person with a day job, so an answer can take a few days. Known problems are listed below, with the release that fixes each one.</p>
 
   <h2>How to Reach Me</h2>
@@ -58,15 +58,12 @@ a { color: var(--cryo); }
   <h2 id="known-problems">Known Problems</h2>
   <!-- Written by hand at each App Store release (HANDOFF.md). data-by: the promised date; tools/start.py warns when it has passed. -->
   <div class="ver">
-    <span>On the App Store now: <b>version 1.0.1</b> (since December 19, 2026)</span>
-    <span data-by="2027-01-31"><b>1.0.2</b> is with Apple for review (sent December 20, 2026). I expect it by January 31, 2027.</span>
+    <span>On the App Store now: <b>version 1.0.2</b> (since December 23, 2026)</span>
+    <span><b>1.0.3</b> is in the works. Its list so far is in the <a href="#patch-notes">Patch Notes</a>.</span>
     <span class="fine">These dates are estimates. Apple's review can take longer around the holidays.</span>
   </div>
   <div class="prob">
-    <div><b>A double tap can zoom the camera by accident.</b><span>Two quick taps on the map zoom the camera in or out. I removed that zoom. Pinch and the Zoom button still work. The fix comes with update 1.0.2.</span><span class="st">Fixed in 1.0.2</span></div>
-    <div><b>The camera can jump when a new wormhole opens.</b><span>If you zoomed or moved the map, the camera snaps back in one step. With the fix, it glides back. There is also a new setting to keep the camera still. The fix comes with update 1.0.2.</span><span class="st">Fixed in 1.0.2</span></div>
-    <div><b>Some music tracks crackle</b><span>On some tracks, the music cuts out for a split second, and you hear it as a crackle. I found the cause and fixed it. The fix comes with update 1.0.2.</span><span class="st">Fixed in 1.0.2</span></div>
-    <div><b>Skip on the intro can open Settings.</b><span>When you tap Skip on the opening story, the Settings card can open by itself. Close it with the X. The fix comes with update 1.0.2.</span><span class="st">Fixed in 1.0.2</span></div>
+    <p>No known problems right now. Update 1.0.2 fixed the last four.</p>
   </div>
   <p>Do you see a problem that is not in this list? Please send it. A problem I do not know about is a problem I cannot fix.</p>
 
@@ -85,7 +82,7 @@ a { color: var(--cryo); }
       <li>A better run log. The log that goes with your feedback report now shows the right name and time on every line, and it lists your affix rerolls. That helps me find problems faster.</li>
     </ul>
   </details>
-  <details class="pn" open><summary><b>1.0.2</b> <span>With Apple for review.</span></summary>
+  <details class="pn"><summary><b>1.0.2</b> <span>On the App Store since December 23, 2026.</span></summary>
     <ul>
       <li>A double tap on the map no longer zooms the camera. It zoomed by accident when you tapped fast. Pinch to zoom.</li>
       <li>The camera no longer jumps when a new wormhole opens. A zoomed or moved view now glides back over the bigger map, and the home view fits the core and every open wormhole. A new setting, Camera follows the map, keeps the camera still if you turn it off.</li>
@@ -94,15 +91,6 @@ a { color: var(--cryo); }
       <li>Skip on the intro no longer opens Settings. The tap went through to the gear under it.</li>
       <li>A calmer start. In your first 3 runs, new enemy kinds come every 2 waves, and the game spaces its cards about 45 s apart.</li>
       <li>The boon card after a boss waits 3 s, so you see the boss blow up first.</li>
-    </ul>
-  </details>
-  <details class="pn"><summary><b>1.0.1</b> <span>On the App Store since December 19, 2026.</span></summary>
-    <ul>
-      <li>Sound that stops comes back on its own. iOS can stop the game's sound when you switch apps or take a call. The game now checks the sound 0.4 s after you return. If it is still stuck, the game builds its sound engine new. Before, only an app restart helped.</li>
-      <li>A jump door no longer stutters. The first frame in a new zone took up to 0.14 s on an iPhone. The game now prepares the new zone's art while the door card is open.</li>
-      <li>The Bounty card waits for the boss's death animation. Before, it opened 0.2 s after the kill and covered it.</li>
-      <li>Two Training cards moved. On the iPad, the build card no longer covers the button you must tap. In the Warden lesson, the camera no longer slides the Warden under a card.</li>
-      <li>A jump door no longer locks a Training course. At the end of Advanced Threats, you could tap a door, and then the course never ended. In Training the doors are now off, and Extract ends the course.</li>
     </ul>
   </details>
 
