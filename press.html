@@ -39,16 +39,17 @@ th { font-weight: 600; color: var(--dim); white-space: nowrap; width: 9.5em; }
 .nav a { font: 700 13px/20px 'Oxanium', 'Courier New', monospace; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: #9a99b8; padding: 10px 0; }
 .nav a:first-child { color: #ffb03a; margin-right: auto; }
 .nav a:hover, .nav a[aria-current] { color: #e9e4d4; } .nav a[aria-current] { box-shadow: inset 0 -2px 0 #ffb03a; }
-@media (max-width: 640px) { .nav { gap: 0 20px; } .nav a:first-child { flex: 0 0 100%; padding-bottom: 2px; } .nav a:first-child[aria-current] { box-shadow: none; } }
+.nav a.get { color: #0b0b12; background: #ffb03a; padding: 6px 14px; } .nav a.get:hover { background: #ffc264; }
+@media (max-width: 700px) { .nav { gap: 0 20px; } .nav a:first-child { flex: 1 0 calc(100% - 180px); order: -2; } .nav a.get { order: -1; padding: 6px 10px; letter-spacing: 0.08em; } .nav a:first-child[aria-current] { box-shadow: none; } }
 @media (max-width: 380px) { .nav { gap: 0 14px; } .nav a { letter-spacing: 0.06em; } }
 /* end of site header */
 </style>
 </head>
 <body>
-<div class="bar"><nav class="nav" aria-label="Site"><a href="./">Last Gradient</a><a href="wiki.html">Wiki</a><a href="changelog.html">Changelog</a><a href="support.html#known-problems">Known Problems</a></nav></div>
+<div class="bar"><nav class="nav" aria-label="Site"><a href="./">Last Gradient</a><a href="wiki.html">Wiki</a><a href="changelog.html">Changelog</a><a href="support.html#known-problems">Known Problems</a><a class="get" href="https://apps.apple.com/us/app/last-gradient/id6840056618">Get the game</a></nav></div>
 <main>
   <h1>Press Kit</h1>
-  <p class="lbl">Last updated December 16, 2026</p>
+  <p class="lbl">Last updated December 23, 2026</p>
   <p>This page is for anyone who writes about, records or reviews Last Gradient. Use the text and the screenshots freely in coverage of the game. For a promo code or a question, email <span class="sel">nic@lastgradient.com</span>.</p>
 
   <h2>Facts</h2>
@@ -81,7 +82,7 @@ th { font-weight: 600; color: var(--dim); white-space: nowrap; width: 9.5em; }
     <li><b>A field to shape.</b> Every zone has its own objects, and they block build sites. Pay credits to clear one, or build around it.</li>
     <li><b>Thirteen bosses.</b> Five are hive monsters, like the Titan. The others are stranger, and they wait until Wave 40. One is Leia, who is my cat.</li>
     <li><b>Music composed live.</b> The game has no playlist. Outside the boss fights it composes its music live, from 44 styles across 11 genres, and the music follows the fight. Each of the 13 bosses has a fixed theme of its own. In the Music Studio, players write their own tracks and share them as a short code.</li>
-    <li><b>Deep builds.</b> The game has 13 base towers and 7 Talent trees, and each tree ends in a Capstone that changes how the game plays.</li>
+    <li><b>Deep builds.</b> The game has 20 towers: 13 base towers, and 7 more that you unlock in the Talent trees. There are 7 Talent trees, and each one ends in a Capstone that changes how the game plays.</li>
     <li><b>One Daily Hunt.</b> One map a day. Every pilot gets the same Talent build and the same big dice rolls.</li>
   </ul>
 

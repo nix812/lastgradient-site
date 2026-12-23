@@ -16,7 +16,6 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>html{background:#07080f}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<script>window.LG_LAUNCH=1;window.LG_STORE='https://apps.apple.com/us/app/last-gradient/id6840056618'</script>
 </head>
 <body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@400;600;700&family=Silkscreen:wght@700&display=swap">
@@ -59,9 +58,7 @@ h1 .grad { display: block; font-weight: 700; font-size: clamp(38px, 10.5vw, 118p
 .pitch b { color: var(--amber); font-weight: 600; }
 .lore { color: var(--dim); max-width: 44ch; padding-left: 14px; box-shadow: inset 2px 0 0 var(--cryo); }
 
-/* ---- sign-up ---- */
-/* Launch day (Nov 25 2026): two buttons take the place of the sign-up. Hidden until the page is built with LG_LAUNCH=1 (tools/site_build.py)
-   or opened with ?launch=1 (a preview). The script at the end of the page switches them on. */
+/* ---- the two buttons: App Store, free Training ---- */
 .launch { max-width: 620px; }
 .launch .row { display: flex; flex-wrap: wrap; gap: 12px; }
 .lbtn { flex: 1 1 240px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; font-size: 15px; letter-spacing: 0.16em; color: var(--ink); background: rgba(14, 17, 33, 0.88); box-shadow: inset 0 0 0 2px var(--line2); padding: 16px 20px; clip-path: var(--cut); }
@@ -70,7 +67,6 @@ h1 .grad { display: block; font-weight: 700; font-size: clamp(38px, 10.5vw, 118p
 .lbtn.primary { color: #0b0b12; background: var(--amber); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.22); }
 .lbtn.primary small { color: rgba(11, 11, 18, 0.72); }
 .lbtn.primary:hover { background: #ffc264; }
-.lbtn.off { opacity: 0.55; pointer-events: none; }
 
 /* ---- sections ---- */
 section .wrap { padding-block: clamp(40px, 6vw, 72px); display: flex; flex-direction: column; gap: 26px; }
@@ -155,21 +151,22 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
 .nav a { font: 700 13px/20px 'Oxanium', 'Courier New', monospace; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: #9a99b8; padding: 10px 0; }
 .nav a:first-child { color: #ffb03a; margin-right: auto; }
 .nav a:hover, .nav a[aria-current] { color: #e9e4d4; } .nav a[aria-current] { box-shadow: inset 0 -2px 0 #ffb03a; }
-@media (max-width: 640px) { .nav { gap: 0 20px; } .nav a:first-child { flex: 0 0 100%; padding-bottom: 2px; } .nav a:first-child[aria-current] { box-shadow: none; } }
+.nav a.get { color: #0b0b12; background: #ffb03a; padding: 6px 14px; } .nav a.get:hover { background: #ffc264; }
+@media (max-width: 700px) { .nav { gap: 0 20px; } .nav a:first-child { flex: 1 0 calc(100% - 180px); order: -2; } .nav a.get { order: -1; padding: 6px 10px; letter-spacing: 0.08em; } .nav a:first-child[aria-current] { box-shadow: none; } }
 @media (max-width: 380px) { .nav { gap: 0 14px; } .nav a { letter-spacing: 0.06em; } }
 /* end of site header */
 </style>
 
-<div class="bar"><nav class="nav" aria-label="Site"><a href="./" aria-current="page">Last Gradient</a><a href="wiki.html">Wiki</a><a href="changelog.html">Changelog</a><a href="support.html#known-problems">Known Problems</a></nav></div>
+<div class="bar"><nav class="nav" aria-label="Site"><a href="./" aria-current="page">Last Gradient</a><a href="wiki.html">Wiki</a><a href="changelog.html">Changelog</a><a href="support.html#known-problems">Known Problems</a><a class="get" href="https://apps.apple.com/us/app/last-gradient/id6840056618">Get the game</a></nav></div>
 <header class="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
-    <div class="status"><span class="tag">COMING SOON</span><span class="lbl">iPhone and iPad · Tower defense</span></div>
+    <div class="status"><span class="tag">OUT NOW</span><span class="lbl">iPhone and iPad · Tower defense</span></div>
     <h1 aria-label="Last Gradient"><span class="last">LAST</span><span class="grad">GRADIENT</span><canvas id="shards" aria-hidden="true"></canvas></h1>
     <p class="pitch">A deep, retro space tower defense. <b>Easy to pick up, hard to master.</b> Endless runs. No ads.</p>
     <p class="lore">The Last Gradient is the last fire in a dead universe. Everything that survived the dark wants it. You hold it.</p>
-    <div class="launch" hidden>
-      <div class="row"><a class="lbtn primary" data-store href="#">GET IT ON THE APP STORE<small>iPhone and iPad · One price, no ads</small></a><a class="lbtn" data-demo href="https://play.lastgradient.com/">TRY THE FREE TRAINING<small>Plays in your browser</small></a></div>
+    <div class="launch">
+      <div class="row"><a class="lbtn primary" href="https://apps.apple.com/us/app/last-gradient/id6840056618">GET IT ON THE APP STORE<small>iPhone and iPad · $2.99 once, no ads</small></a><a class="lbtn" data-demo href="https://play.lastgradient.com/">TRY THE FREE TRAINING<small>Plays in your browser</small></a></div>
     </div>
   </div>
 </header>
@@ -314,8 +311,8 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
     <ul class="deal">
       <li>No ads</li><li>No microtransactions</li><li>Pay once, own it all</li><li>Plays offline</li><li>No account, no tracking</li><li>Runs save when you close the game</li>
     </ul>
-    <div class="launch" hidden>
-      <div class="row"><a class="lbtn primary" data-store href="#">GET IT ON THE APP STORE<small>iPhone and iPad · One price, no ads</small></a><a class="lbtn" data-demo href="https://play.lastgradient.com/">TRY THE FREE TRAINING<small>Plays in your browser</small></a></div>
+    <div class="launch">
+      <div class="row"><a class="lbtn primary" href="https://apps.apple.com/us/app/last-gradient/id6840056618">GET IT ON THE APP STORE<small>iPhone and iPad · $2.99 once, no ads</small></a><a class="lbtn" data-demo href="https://play.lastgradient.com/">TRY THE FREE TRAINING<small>Plays in your browser</small></a></div>
     </div>
     </aside>
     </div>
@@ -334,14 +331,6 @@ body { background-image: radial-gradient(1.5px 1.5px at 40px 70px, rgba(233,228,
 </footer>
 
 <script>
-// Launch day: show the two buttons, change the tag. window.LG_LAUNCH and window.LG_STORE come from tools/site_build.py.
-(() => {
-  const on = !!window.LG_LAUNCH || /[?&]launch=1\b/.test(location.search); if (!on) return;
-  const store = window.LG_STORE || '';
-  for (const d of document.querySelectorAll('.launch')) d.hidden = false;
-  for (const a of document.querySelectorAll('a[data-store]')) { if (store) a.href = store; else { a.classList.add('off'); a.querySelector('small').textContent = 'The link is set on launch day'; } }
-  const tag = document.querySelector('.status .tag'); if (tag) tag.textContent = 'OUT NOW';
-})();
 // Title fracture: pixel shards drift off the end of GRADIENT (the game's hangar effect, simplified).
 (() => {
   const c = document.getElementById('shards'); if (!c || !c.getContext) return;

@@ -33,7 +33,8 @@ p { margin: 0; max-width: 74ch; } em { color: var(--dim); font-style: normal; } 
 .nav a { font: 700 13px/20px 'Oxanium', 'Courier New', monospace; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: #9a99b8; padding: 10px 0; }
 .nav a:first-child { color: #ffb03a; margin-right: auto; }
 .nav a:hover, .nav a[aria-current] { color: #e9e4d4; } .nav a[aria-current] { box-shadow: inset 0 -2px 0 #ffb03a; }
-@media (max-width: 640px) { .nav { gap: 0 20px; } .nav a:first-child { flex: 0 0 100%; padding-bottom: 2px; } .nav a:first-child[aria-current] { box-shadow: none; } }
+.nav a.get { color: #0b0b12; background: #ffb03a; padding: 6px 14px; } .nav a.get:hover { background: #ffc264; }
+@media (max-width: 700px) { .nav { gap: 0 20px; } .nav a:first-child { flex: 1 0 calc(100% - 180px); order: -2; } .nav a.get { order: -1; padding: 6px 10px; letter-spacing: 0.08em; } .nav a:first-child[aria-current] { box-shadow: none; } }
 @media (max-width: 380px) { .nav { gap: 0 14px; } .nav a { letter-spacing: 0.06em; } }
 /* end of site header */
 .head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 26px; }
@@ -70,7 +71,7 @@ footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line);
 </style>
 </head>
 <body>
-<div class="bar"><nav class="nav" aria-label="Site"><a href="./">Last Gradient</a><a href="wiki.html" aria-current="page">Wiki</a><a href="changelog.html">Changelog</a><a href="support.html#known-problems">Known Problems</a></nav></div>
+<div class="bar"><nav class="nav" aria-label="Site"><a href="./">Last Gradient</a><a href="wiki.html" aria-current="page">Wiki</a><a href="changelog.html">Changelog</a><a href="support.html#known-problems">Known Problems</a><a class="get" href="https://apps.apple.com/us/app/last-gradient/id6840056618">Get the game</a></nav></div>
 <div class="wrap">
   <header class="head"><span class="lbl">How to play · matches game version 6.26.2 · updated December 23, 2026</span><h1>The Wiki</h1>
     <p>Everything in Last Gradient, in one place. The numbers on this page come straight from the game's own data, so they match the version above. If something here is wrong or missing, tell me: nic@lastgradient.com. Fair warning: this page spoils enemies and bosses you have not met.</p>
