@@ -26,7 +26,9 @@ a { color: var(--cryo); }
 .sel { user-select: all; color: var(--amber); }
 @media (max-width: 640px) { body { font-size: 17px; } }
 /* Site header: the same block on every page. tools/site_build.py stops if one page differs. */
-.bar { border-bottom: 1px solid #2a2f52; background: #07080f; }
+:root { --bar: 53px; } /* the header's height (a little more on phones, below): section links and sticky side panels stop under it */
+html { scroll-padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + 16px); }
+.bar { position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px); border-bottom: 1px solid #2a2f52; background: #07080f; }
 .nav { max-width: 1320px; margin: 0 auto; padding-block: 6px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); display: flex; flex-wrap: wrap; gap: 0 24px; align-items: center; }
 .nav a { font: 700 13px/20px 'Oxanium', 'Courier New', monospace; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; color: #9a99b8; padding: 10px 0; }
 .nav a:first-child { color: #ffb03a; margin-right: auto; }
@@ -34,6 +36,9 @@ a { color: var(--cryo); }
 .nav a.get { color: #0b0b12; background: #ffb03a; padding: 6px 14px; } .nav a.get:hover { background: #ffc264; }
 @media (max-width: 700px) { .nav { gap: 0 20px; } .nav a:first-child { flex: 1 0 calc(100% - 180px); order: -2; } .nav a.get { order: -1; padding: 6px 10px; letter-spacing: 0.08em; } .nav a:first-child[aria-current] { box-shadow: none; } }
 @media (max-width: 380px) { .nav { gap: 0 14px; } .nav a { letter-spacing: 0.06em; } }
+@media (max-height: 480px) { :root { --bar: 45px; } .nav { padding-block: 2px; } } /* a phone on its side */
+@media (max-width: 700px) { :root { --bar: 67px; } .nav { padding-block: 2px 4px; } .nav a { padding: 5px 0; } .nav a.get { padding: 4px 10px; } }
+@media print { .bar { position: static; } }
 /* end of site header */
 </style>
 </head>
