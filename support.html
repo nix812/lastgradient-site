@@ -37,6 +37,7 @@ a { color: var(--cryo); }
 .pn summary b { color: var(--amber); }
 .pn summary span { color: var(--dim); }
 .pn ul { margin-top: 10px; }
+.pn .st { margin-top: 12px; color: var(--dim); }
 .next { display: flex; align-items: center; gap: 16px; max-width: 62ch; }
 .next b { font-family: var(--f-pix); font-size: 52px; line-height: 1; color: var(--amber); }
 @media (max-width: 640px) { body { font-size: 17px; } }
@@ -85,15 +86,22 @@ html { scroll-padding-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + 16p
   <!-- Written by hand; the nightly sync (tools/support_sync.py) does not touch this part. A pull request that players can notice and that merges into the next
        release branch gets a line here. On release day: change the state after each version, add the next version on top, drop the oldest (HANDOFF.md). -->
   <p>What each update changes.</p>
-  <details class="pn"><summary><b>1.1</b> <span>The next big update. Being built now; no date yet.</span></summary>
+  <!-- 1.1: no spoilers (Nic, Dec 31 2026: "update the website with what's being worked on for 1.1. Without spoilers"): no boss names, counts, moves or pictures;
+       balance changes without specifics (Nic, Dec 27). Move a line from "Working on now" to "Built so far" when it joins the 1.1 branch. -->
+  <details class="pn" open><summary><b>1.1</b> <span>The next big update. Being built now; no date yet.</span></summary>
+    <p class="st">Built so far, still to be tested</p>
     <ul>
       <li>New bosses join the fight, each with its own music.</li>
       <li>The pirates get more to say.</li>
-      <li>A way to compare your Daily Hunt with other players.</li>
-      <li>A check that the game is easier to see, hear and play for everyone.</li>
       <li>Balance changes.</li>
-      <li>Fix updates (1.0.4 and on) can still come out before it.</li>
     </ul>
+    <p class="st">Working on now</p>
+    <ul>
+      <li>More life in some of the bosses you already know.</li>
+      <li>A way to compare your Daily Hunt with other players.</li>
+      <li>A check that the game is easy to see and play for everyone: text size, colors, flashes and motion.</li>
+    </ul>
+    <p class="st">I keep the details quiet, so you can find them in the game. Fix updates (1.0.4 and on) can still come out before 1.1.</p>
   </details>
   <details class="pn" open><summary><b>1.0.3</b> <span>Finished. Apple is reviewing it.</span></summary>
     <ul>
